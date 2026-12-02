@@ -38,8 +38,7 @@ def _strings(values):
     return tuple(values)
 
 
-def load(path: Path) -> Inventory:
-    raw = json.loads(path.read_text(encoding='utf-8'))
+def parse_inventory(raw: dict) -> Inventory:
     services: dict[str, Service] = {}
     roles: dict[str, Role] = {}
     for item in raw['services']:
@@ -62,3 +61,11 @@ def load(path: Path) -> Inventory:
         raise ValueError(f'unknown roles: {", ".join(sorted(missing))}')
     revision, = _strings((raw['revision'],))
     return Inventory(revision, services, roles)
+
+
+def load_dict(raw: dict) -> Inventory:
+    return parse_inventory(raw)
+
+
+def load(path: Path) -> Inventory:
+    return load_dict(json.loads(path.read_text(encoding='utf-8')))

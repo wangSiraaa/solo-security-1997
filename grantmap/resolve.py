@@ -26,3 +26,8 @@ def effective(inventory: Inventory, service_name: str) -> dict[Permission, tuple
     for name in service.roles:
         visit(name)
     return {permission: tuple(sorted(names)) for permission, names in sources.items()}
+
+
+def effective_all(inventory: Inventory) -> dict[str, dict[Permission, tuple[str, ...]]]:
+    """Resolve every service so two revisions can be compared as effective power."""
+    return {name: effective(inventory, name) for name in inventory.services}

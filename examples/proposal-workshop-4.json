@@ -1,0 +1,30 @@
+{
+  "proposal_id": "workshop-4-access",
+  "base_revision": "workshop-3",
+  "candidate": {
+    "revision": "workshop-4",
+    "services": [
+      {"name": "notifier", "owner": "north", "roles": ["current", "north-view"]},
+      {"name": "assembler", "owner": "south", "roles": ["work-order", "alpha-reader"]},
+      {"name": "inspector", "owner": "north", "roles": ["north-view"]},
+      {"name": "dock-kiosk", "owner": "north", "roles": ["alpha-reader", "beta-submitter"]},
+      {"name": "vault-console", "owner": "south", "roles": ["alpha-reader", "beta-submitter"]}
+    ],
+    "roles": [
+      {"name": "current", "includes": ["north-view"], "permissions": [{"scope": "events", "operation": "send"}]},
+      {"name": "north-view", "permissions": [{"scope": "north-catalog", "operation": "read"}]},
+      {"name": "work-order", "permissions": [{"scope": "material-ledger", "operation": "write"}]},
+      {"name": "alpha-reader", "permissions": [{"scope": "alpha-catalog", "operation": "read"}]},
+      {"name": "beta-submitter", "permissions": [{"scope": "beta-ledger", "operation": "submit"}]}
+    ]
+  },
+  "contracts": [
+    {
+      "service": "vault-console",
+      "permissions": [
+        {"scope": "alpha-catalog", "operation": "read"},
+        {"scope": "beta-ledger", "operation": "submit"}
+      ]
+    }
+  ]
+}

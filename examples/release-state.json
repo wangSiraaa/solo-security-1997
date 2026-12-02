@@ -1,0 +1,25 @@
+{
+  "signoffs": {
+    "signed": {
+      "alpha-catalog": "domain steward signed before this shift",
+      "north-catalog": "standing attestation",
+      "events": "standing attestation",
+      "material-ledger": "standing attestation",
+      "audit": "standing attestation"
+    },
+    "withdrawn": {}
+  },
+  "clients": [
+    {"id": "assembler-entry", "kind": "standard", "service": "assembler", "site": "north-hall", "present": true, "group_enforcement": true},
+    {"id": "terminal-7", "kind": "overlay", "service": "dock-kiosk", "site": "north-gate", "present": true, "group_enforcement": true},
+    {"id": "terminal-8", "kind": "overlay", "service": "dock-kiosk", "site": "north-gate", "present": false, "group_enforcement": true},
+    {"id": "vault-machine", "kind": "static", "service": "vault-console", "site": "vault", "present": true, "group_enforcement": true},
+    {"id": "legacy-board", "kind": "static", "service": "vault-console", "site": "north-hall", "present": true, "group_enforcement": false}
+  ],
+  "windows": [
+    {"site": "north-hall", "open_now": false},
+    {"site": "north-gate", "open_now": false},
+    {"site": "vault", "open_now": false}
+  ],
+  "applied": []
+}

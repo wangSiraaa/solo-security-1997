@@ -1,0 +1,34 @@
+{
+  "signoffs": {
+    "signed": {
+      "alpha-catalog": "domain steward signed before this shift",
+      "beta-ledger": "steward signature arrived before the vault window"
+    },
+    "withdrawn": {}
+  },
+  "clients": [
+    {"id": "assembler-entry", "kind": "standard", "service": "assembler", "site": "north-hall", "present": true, "group_enforcement": true},
+    {"id": "terminal-7", "kind": "overlay", "service": "dock-kiosk", "site": "north-gate", "present": true, "group_enforcement": true},
+    {"id": "terminal-8", "kind": "overlay", "service": "dock-kiosk", "site": "north-gate", "present": false, "group_enforcement": true},
+    {"id": "vault-machine", "kind": "static", "service": "vault-console", "site": "vault", "present": true, "group_enforcement": true},
+    {"id": "legacy-board", "kind": "static", "service": "vault-console", "site": "north-hall", "present": true, "group_enforcement": false}
+  ],
+  "windows": [
+    {"site": "north-hall", "open_now": false},
+    {"site": "north-gate", "open_now": false},
+    {"site": "vault", "open_now": true}
+  ],
+  "applied": [
+    {"client": "assembler-entry", "group": "assembler-g1"},
+    {"client": "terminal-7", "group": "dock-kiosk-g1"},
+    {
+      "client": "vault-machine",
+      "group": "vault-console-g1",
+      "package_revision": "static-vault-vault-console",
+      "package": [
+        {"scope": "alpha-catalog", "operation": "read", "sources": ["alpha-reader"]},
+        {"scope": "beta-ledger", "operation": "submit", "sources": ["beta-submitter"]}
+      ]
+    }
+  ]
+}
